@@ -49,5 +49,10 @@ Home = "index.md"
 [[project.nav]]
 "Templates" = [
   { "Block legacy auth" = "templates/block-legacy-auth.md" },
-  { "MFA for admins" = "templates/mfa-for-admins.md" }
+  { "MFA for admins" = "templates/mfa-for-admins.md" },
+  { "Compliant device" = "templates/compliant-device.md" },
+  { "Sign-in risk" = "templates/sign-in-risk.md" },
+  { "User risk" = "templates/user-risk.md" },
+  { "Unmanaged device sessions" = "templates/unmanaged-device-sessions.md" },
+  { "Phishing-resistant MFA for admins" = "templates/phishing-resistant-mfa-for-admins.md" }
 ]
