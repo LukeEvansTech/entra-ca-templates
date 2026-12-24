@@ -1,0 +1,30 @@
+{
+  "displayName": "[entra-ca-templates] Risk remediation for high user risk",
+  "state": "disabled",
+  "conditions": {
+    "users": {
+      "includeUsers": ["All"],
+      "excludeUsers": [],
+      "excludeGroups": []
+    },
+    "applications": {
+      "includeApplications": ["All"]
+    },
+    "clientAppTypes": ["all"],
+    "userRiskLevels": ["high"]
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": ["riskRemediation"],
+    "authenticationStrength": {
+      "id": "00000000-0000-0000-0000-000000000002"
+    }
+  },
+  "sessionControls": {
+    "signInFrequency": {
+      "isEnabled": true,
+      "authenticationType": "primaryAndSecondaryAuthentication",
+      "frequencyInterval": "every\u0054ime"
+    }
+  }
+}

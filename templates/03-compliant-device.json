@@ -1,0 +1,19 @@
+{
+  "displayName": "[entra-ca-templates] Require compliant device for Office 365 and admin portals",
+  "state": "disabled",
+  "conditions": {
+    "users": {
+      "includeUsers": ["All"],
+      "excludeUsers": [],
+      "excludeGroups": []
+    },
+    "applications": {
+      "includeApplications": ["Office365", "MicrosoftAdminPortals"]
+    },
+    "clientAppTypes": ["all"]
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": ["compliantDevice"]
+  }
+}
