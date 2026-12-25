@@ -159,3 +159,13 @@ Describe 'Template <File>' -ForEach $templates {
         $Policy.grantControls ?? $Policy.sessionControls | Should -Not -BeNullOrEmpty
     }
 }
+
+Describe 'Administrator role lists' {
+    It 'are the same in templates 02 and 07' {
+        $folder = "$PSScriptRoot/../templates"
+        $mfa = Get-Content -LiteralPath "$folder/02-mfa-for-admins.json" -Raw | ConvertFrom-Json
+        $phishingResistant = Get-Content -LiteralPath "$folder/07-phishing-resistant-mfa-for-admins.json" -Raw | ConvertFrom-Json
+        $mfa.conditions.users.includeRoles | Should -Not -BeNullOrEmpty
+        $mfa.conditions.users.includeRoles | Sort-Object | Should -Be ($phishingResistant.conditions.users.includeRoles | Sort-Object)
+    }
+}
