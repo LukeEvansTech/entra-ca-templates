@@ -5,7 +5,7 @@ Microsoft Entra Conditional Access policies as code, plus a Microsoft Graph Powe
 The templates target the small set of CA policies most tenants either already have or should have:
 
 - Block legacy authentication.
-- Require MFA for 13 administrator roles.
+- Require MFA for 14 administrator roles.
 - Require phishing-resistant MFA for admins.
 - Require compliant device for high-impact apps.
 - Sign-in risk and user-risk responses.
@@ -58,7 +58,7 @@ If two policies share a template's name, the helper stops before changing anythi
 | File                                                  | Policy                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------- |
 | `templates/01-block-legacy-auth.json`                 | Block legacy authentication for all users.                       |
-| `templates/02-mfa-for-admins.json`                    | Require MFA for 13 administrator roles.                          |
+| `templates/02-mfa-for-admins.json`                    | Require MFA for 14 administrator roles.                          |
 | `templates/03-compliant-device.json`                  | Require a compliant device for Office 365 and the admin portals. |
 | `templates/04-sign-in-risk.json`                      | Require MFA when sign-in risk is medium or high.                 |
 | `templates/05-user-risk.json`                         | Require risk remediation when user risk is high.                 |
