@@ -1,0 +1,32 @@
+# Runs the offline Pester suite in deploy/, which mocks Microsoft Graph.
+# The Maester tests in tests/ read a live tenant, so they do not run here.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pester:
+    name: Pester
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The runner image provides Pester 5 and Microsoft.Graph.Authentication,
+      # which the deploy helper requires. -CI sets a failing exit code when a
+      # test, a block or a file fails, but not when a file holds no tests.
+      - name: Run Pester tests
+        shell: pwsh
+        run: |
+          $result = Invoke-Pester ./deploy -CI -PassThru
+          if (-not $result.PassedCount) { throw 'No Pester test ran.' }
