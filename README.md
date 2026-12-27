@@ -53,6 +53,10 @@ The helper matches existing policies by `displayName`. When it updates one:
 
 If two policies share a template's name, the helper stops before changing anything.
 
+**Upgrading template 02.** Template 02 now includes Authentication Administrator. To update a policy deployed with 13 roles, place a reviewed copy of `02-mfa-for-admins.json` in a folder of its own. By default, the helper processes every JSON file in `templates/`.
+
+Run `deploy/Deploy-CaTemplates.ps1` with `-Path` set to that folder, your break-glass exclusions and `-WhatIf`. Confirm the preview shows an update to the intended policy and review the `includeRoles` warning. Compare the full template with the current policy and check MFA registration and emergency access before repeating the same command without `-WhatIf`. The update replaces targets, preserves exclusions under `users` and `applications` and keeps the policy state. An enabled policy stays enabled.
+
 ## Templates
 
 | File                                                  | Policy                                                           |
