@@ -73,7 +73,7 @@ The two risk policies need Microsoft Entra ID P2 licences, and the compliant dev
 
 ## Tests
 
-`Invoke-Pester ./deploy` tests the deploy helper and the templates with Graph mocked, so it needs no tenant. The Maester tests in `tests/` read your live tenant.
+`Invoke-Pester ./deploy` tests the deploy helper and the templates with Graph mocked, so it needs no tenant. The Test workflow runs it on every pull request. The Maester tests in `tests/` read your live tenant.
 
 ## Contributing
 
