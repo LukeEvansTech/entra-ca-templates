@@ -59,6 +59,17 @@ if ($templates.Count -eq 0) {
     return
 }
 
+# Policies are matched by displayName, so two templates with one name would compete for it
+$loaded = @(foreach ($t in $templates) {
+        @{ File = $t.Name; Payload = Get-Content -LiteralPath $t.FullName -Raw | ConvertFrom-Json -AsHashtable }
+    })
+foreach ($item in $loaded) {
+    $same = @($loaded | Where-Object { $_.Payload['displayName'] -eq $item.Payload['displayName'] })
+    if ($same.Count -gt 1) {
+        throw "$($same.Count) templates have the same displayName '$($item.Payload['displayName'])': $($same.File -join ', '). Give each one its own name or remove the extra files, then run again. Nothing was changed."
+    }
+}
+
 # Read every page of existing policies up front so we can match by displayName
 $existing = @()
 $uri = '/v1.0/identity/conditionalAccess/policies'
@@ -69,8 +80,8 @@ while ($uri) {
 }
 
 # Resolve every match before the first write, so an ambiguous name changes nothing
-$plan = foreach ($t in $templates) {
-    $payload = Get-Content -LiteralPath $t.FullName -Raw | ConvertFrom-Json -AsHashtable
+$plan = foreach ($item in $loaded) {
+    $payload = $item.Payload
     $found = @($existing | Where-Object { $_['displayName'] -eq $payload['displayName'] })
     if ($found.Count -gt 1) {
         throw "$($found.Count) policies are named '$($payload['displayName'])'. Rename or remove the duplicates, then run again."

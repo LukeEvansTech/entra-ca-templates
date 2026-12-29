@@ -51,7 +51,7 @@ The helper matches existing policies by `displayName`. When it updates one:
 - Excluded users, groups, roles, guests and applications are kept. The template's exclusions and your break-glass accounts are added to them.
 - Everything else in the template is overwritten, including the users, roles and applications it targets. The helper warns when that changes who or what a policy covers, also with `-WhatIf`. To keep a different target, change the template or rename the policy.
 
-If two policies share a template's name, the helper stops before changing anything.
+If two policies share a template's name, or two templates in the folder share a name, the helper stops before changing anything. Upper and lower case count as the same name.
 
 **Upgrading template 02.** Template 02 now includes Authentication Administrator. To update a policy deployed with 13 roles, place a reviewed copy of `02-mfa-for-admins.json` in a folder of its own. By default, the helper processes every JSON file in `templates/`.
 

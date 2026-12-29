@@ -137,6 +137,28 @@ Describe 'Deploy-CaTemplates' {
         $writes.Count | Should -Be 0
     }
 
+    It 'changes nothing when two templates share a name and the tenant has <Existing> such policy' -ForEach @(
+        @{ Existing = 0 }
+        @{ Existing = 1 }
+    ) {
+        (Get-Content "$folder/p1.json" -Raw).Replace('"P1"', '"p1"') | Set-Content "$folder/copy.json"
+        (Get-Content "$folder/p1.json" -Raw).Replace('"P1"', '"A first"') | Set-Content "$folder/a.json"
+        if ($Existing) { $script:tenant = @(Get-TenantPolicy 'id1' 'P1') }
+        $message = { & $deploy -Path $folder -BreakGlassUserId $breakGlass } | Should -Throw '*same displayName*' -PassThru
+        "$message" | Should -BeLike '*copy.json*'
+        "$message" | Should -BeLike '*p1.json*'
+        "$message" | Should -Not -BeLike '*a.json*'
+        $writes.Count | Should -Be 0
+    }
+
+    It 'deploys templates with different names' {
+        (Get-Content "$folder/p1.json" -Raw).Replace('"P1"', '"P2"') | Set-Content "$folder/p2.json"
+        $script:tenant = @(Get-TenantPolicy 'id1' 'P1')
+        & $deploy -Path $folder -BreakGlassUserId $breakGlass
+        $writes.Method | Should -Be @('PATCH', 'POST')
+        $writes.Body.displayName | Should -Be @('P1', 'P2')
+    }
+
     It 'writes nothing with -WhatIf' {
         & $deploy -Path $folder -BreakGlassUserId $breakGlass -WhatIf
         $writes.Count | Should -Be 0
